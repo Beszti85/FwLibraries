@@ -10,6 +10,9 @@
 #include "flash.h"
 #include "pc_act_cmd.h"
 #include "pc_data_readwrite.h"
+#if FSW_USE_LCD == 1
+#include "lcd_char.h"
+#endif
 
 extern UART_HandleTypeDef huart1;
 
@@ -42,6 +45,11 @@ static uint16_t PcUartProtHandler( uint8_t* ptrRxBuffer, uint8_t* ptrTxBuffer )
       *ptrTxBuffer = 0x12u;
       ptrTxBuffer++;
       resp_length = 1;
+#if FSW_USE_LCD == 1
+      LcdClrScr();
+      LcdPuts("PC UART CONNECT", 1, 0);
+#endif
+
       break;
     // Execute Cmd
     case PCUART_CMD_EXEC:
